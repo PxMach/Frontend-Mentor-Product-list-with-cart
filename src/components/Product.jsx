@@ -1,6 +1,7 @@
 import AddCart from "../../public/assets/images/icon-add-to-cart.svg";
 import plus from "../../public/assets/images/icon-increment-quantity.svg";
 import minus from "../../public/assets/images/icon-decrement-quantity.svg";
+
 import React from "react";
 
 export default function Product(props) {

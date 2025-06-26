@@ -92,6 +92,10 @@ main {
   color: #ffffff;
   cursor: pointer;
 }
+/* .buttons-hide button:hover {
+  background-color: #ffffff;
+  color: var(--Rose_500);
+} */
 .buttons-hide button > img {
   height: 20px;
   width: 10px;
@@ -114,6 +118,7 @@ main {
 .cart {
   background-color: #ffffff;
   width: 20rem;
+  min-height: 16rem;
   padding: 1rem;
   border-radius: 10px;
 }
@@ -124,10 +129,112 @@ h2 {
 }
 
 .box-items {
-  display: flex;
+  /* display: flex;
   flex-direction: column;
+  align-items: center; */
+}
+.empty-cart p {
+  color: var(--Rose_500);
+}
+
+.cart-item {
+  display: flex;
+  /* flex-direction: column; */
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--Rose_300);
+  margin-bottom: 20px;
+}
+.item-name {
+  color: var(--Rose_900);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.item-details {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 10px;
+}
+.item-quantity {
+  color: var(--Red);
+  font-weight: 600;
+}
+.item-price {
+  color: var(--Rose_500);
+}
+.item-price-total {
+  color: var(--Rose_500);
+  font-weight: 500;
+}
+.icon-remove {
+  width: 16px;
+  border: 2px solid var(--Rose_300);
+  border-radius: 50%;
+  padding: 0.1rem;
+  cursor: pointer;
+}
+.icon-remove:hover {
+  border: 2px solid var(--Rose_900);
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
-.box-items p {
-  color: var(--Rose_500);
+.order-total p:first-child {
+  color: var(--Rose_900);
+  font-weight: 400;
+}
+.order-total p:last-child {
+  color: var(--Rose_900);
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.order-confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 20px;
+  /* align-items: center; */
+}
+.carbon-neutral {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  font-size: 14px;
+  background-color: var(--Rose_100);
+  color: var(--Rose_900);
+  border-radius: 5px;
+  padding: 1rem;
+}
+.carbon-neutral span {
+  font-weight: 600;
+}
+.btn-confirm {
+  padding: 1rem;
+  border-radius: 50px;
+  background-color: var(--Red);
+  color: var(--Rose_100);
+  font-weight: 600;
+  border: none;
+}
+
+@media (min-width: 500px) {
+  body {
+    display: flex;
+    padding: 3rem 5rem;
+  }
+  .content {
+    display: flex;
+    gap: 2rem;
+  }
+  main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: start;
+    gap: 1rem;
+  }
 }

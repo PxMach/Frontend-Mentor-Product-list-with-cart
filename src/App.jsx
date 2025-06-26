@@ -24,11 +24,14 @@ function App() {
   });
 
   return (
-    <>
-      <h1>Desserts</h1>
-      <main>{dataElement}</main>
+    <div className="content">
+      <div className="content-products">
+        <h1>Desserts</h1>
+        <main>{dataElement}</main>
+      </div>
+
       <Cart cartItems={cartItems} />
-    </>
+    </div>
   );
 }
 
