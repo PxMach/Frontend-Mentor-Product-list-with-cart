@@ -120,6 +120,7 @@ main {
   background-color: #ffffff;
   width: 20rem;
   min-height: 16rem;
+  max-height: 20rem;
   padding: 1rem;
   border-radius: 10px;
 }

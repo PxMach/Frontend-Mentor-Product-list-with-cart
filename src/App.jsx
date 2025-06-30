@@ -66,20 +66,33 @@ function App() {
   // Décrémente la quantité dans productsState ET dans le panier si déjà présent
   function decrement(index) {
     setProductsState((prev) =>
-      prev.map((prod, i) =>
-        i === index && prod.count > 1
-          ? { ...prod, count: prod.count - 1 }
-          : prod
-      )
+      prev.map((prod, i) => {
+        if (i === index) {
+          if (prod.count > 1) {
+            return { ...prod, count: prod.count - 1 };
+          } else if (prod.count === 1) {
+            // Si on atteint 0, on cache les boutons
+            return { ...prod, show: false, count: 1 };
+          }
+        }
+        return prod;
+      })
     );
     const product = datas[index];
     setCartItems((prev) =>
-      prev.map((item) =>
-        item.name === product.name && item.quantity > 1
-          ? { ...item, quantity: item.quantity - 1 }
-          : item
-      )
+      prev
+        .map((item) =>
+          item.name === product.name
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
     );
+  }
+
+  // Supprime un article du panier selon son nom
+  function removeFromCart(name) {
+    setCartItems((prev) => prev.filter((item) => item.name !== name));
   }
 
   const dataElement = datas.map((data, index) => (
@@ -103,7 +116,7 @@ function App() {
         <h1>Desserts</h1>
         <main>{dataElement}</main>
       </div>
-      <Cart cartItems={cartItems} />
+      <Cart cartItems={cartItems} removeFromCart={removeFromCart} />
     </div>
   );
 }

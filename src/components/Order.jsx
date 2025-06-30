@@ -1,11 +1,20 @@
 import datas from "../../data.json";
+import React from "react";
+
+function OrderItem({ img, name, price }) {
+  return (
+    <div className="order-item">
+      <img src={img} alt={name} />
+      <span>{name}</span>
+      <span>${price}</span>
+    </div>
+  );
+}
 
 export default function Order() {
-  const dataOrder = datas.map((data) => {
-    return (
-      <Order img={data.image.thumbnail} name={data.name} price={data.price} />
-    );
-  });
+  const dataOrder = datas.map((data) => (
+    <OrderItem key={data.name} img={data.image.thumbnail} name={data.name} price={data.price} />
+  ));
 
   return (
     <div className="order">

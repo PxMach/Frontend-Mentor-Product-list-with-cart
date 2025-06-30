@@ -3,7 +3,7 @@ import remove from "../../public/assets/images/icon-remove-item.svg";
 import carbon from "../../public/assets/images/icon-carbon-neutral.svg";
 import React from "react";
 
-export default function Cart({ cartItems }) {
+export default function Cart({ cartItems, removeFromCart }) {
   // Calcul du total
   const orderTotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -33,7 +33,12 @@ export default function Cart({ cartItems }) {
                     </p>
                   </div>
                 </div>
-                <img className="icon-remove" src={remove} alt="icon remove" />
+                <img
+                  className="icon-remove"
+                  src={remove}
+                  alt="icon remove"
+                  onClick={() => removeFromCart(item.name)}
+                />
               </div>
             ))}
 
