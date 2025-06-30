@@ -3,24 +3,9 @@ import remove from "../../public/assets/images/icon-remove-item.svg";
 import carbon from "../../public/assets/images/icon-carbon-neutral.svg";
 import React from "react";
 
-// Regroupe les produits identiques et compte la quantité
-function groupCartItems(items) {
-  const grouped = {};
-  items.forEach((item) => {
-    if (grouped[item.name]) {
-      grouped[item.name].quantity += 1;
-    } else {
-      grouped[item.name] = { ...item, quantity: 1 };
-    }
-  });
-  return Object.values(grouped);
-}
-
 export default function Cart({ cartItems }) {
-  const groupedItems = groupCartItems(cartItems);
-
   // Calcul du total
-  const orderTotal = groupedItems.reduce(
+  const orderTotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
@@ -36,7 +21,7 @@ export default function Cart({ cartItems }) {
           </div>
         ) : (
           <div>
-            {groupedItems.map((item, idx) => (
+            {cartItems.map((item, idx) => (
               <div className="cart-item" key={idx}>
                 <div>
                   <p className="item-name">{item.name}</p>

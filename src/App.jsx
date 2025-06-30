@@ -5,23 +5,97 @@ import datas from "../data.json";
 import "./App.css";
 
 function App() {
+  // On crée un état pour chaque produit : { name, count, show }
+  const [productsState, setProductsState] = React.useState(
+    datas.map((data) => ({
+      name: data.name,
+      count: 1,
+      show: false,
+    }))
+  );
+
+  // État du panier : [{ name, price, quantity, ... }]
   const [cartItems, setCartItems] = React.useState([]);
 
-  function handleAddToCart(product) {
-    setCartItems((prev) => [...prev, product]);
+  // Affiche les boutons pour un produit et ajoute au panier (ou met à jour la quantité)
+  function handleShow(index) {
+    setProductsState((prev) =>
+      prev.map((prod, i) => (i === index ? { ...prod, show: true } : prod))
+    );
+    // Ajoute le produit au panier avec quantité 1 (ou l'incrémente si déjà présent)
+    const product = datas[index];
+    setCartItems((prev) => {
+      const exists = prev.find((item) => item.name === product.name);
+      if (exists) {
+        return prev.map((item) =>
+          item.name === product.name
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      } else {
+        return [
+          ...prev,
+          {
+            ...product,
+            name: product.name,
+            price: product.price,
+            quantity: 1,
+          },
+        ];
+      }
+    });
   }
 
-  const dataElement = datas.map((data) => {
-    return (
-      <Product
-        image={data.image.mobile}
-        name={data.name}
-        category={data.category}
-        price={data.price}
-        onAddToCart={() => handleAddToCart(data)}
-      />
+  // Incrémente la quantité dans productsState ET dans le panier si déjà présent
+  function increment(index) {
+    setProductsState((prev) =>
+      prev.map((prod, i) =>
+        i === index ? { ...prod, count: prod.count + 1 } : prod
+      )
     );
-  });
+    const product = datas[index];
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.name === product.name
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
+    );
+  }
+
+  // Décrémente la quantité dans productsState ET dans le panier si déjà présent
+  function decrement(index) {
+    setProductsState((prev) =>
+      prev.map((prod, i) =>
+        i === index && prod.count > 1
+          ? { ...prod, count: prod.count - 1 }
+          : prod
+      )
+    );
+    const product = datas[index];
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.name === product.name && item.quantity > 1
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      )
+    );
+  }
+
+  const dataElement = datas.map((data, index) => (
+    <Product
+      key={data.name}
+      image={data.image.mobile}
+      name={data.name}
+      category={data.category}
+      price={data.price}
+      count={productsState[index].count}
+      show={productsState[index].show}
+      handleShow={() => handleShow(index)}
+      increment={() => increment(index)}
+      decrement={() => decrement(index)}
+    />
+  ));
 
   return (
     <div className="content">
@@ -29,7 +103,6 @@ function App() {
         <h1>Desserts</h1>
         <main>{dataElement}</main>
       </div>
-
       <Cart cartItems={cartItems} />
     </div>
   );

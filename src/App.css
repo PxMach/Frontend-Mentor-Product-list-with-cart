@@ -82,6 +82,7 @@ main {
   align-items: center;
   position: absolute;
   bottom: 70px;
+  left: 80px;
 }
 .buttons-hide button {
   border: 1px solid white;
@@ -129,9 +130,9 @@ h2 {
 }
 
 .box-items {
-  /* display: flex;
+  display: flex;
   flex-direction: column;
-  align-items: center; */
+  align-items: center;
 }
 .empty-cart p {
   color: var(--Rose_500);
@@ -220,6 +221,7 @@ h2 {
   color: var(--Rose_100);
   font-weight: 600;
   border: none;
+  cursor: pointer;
 }
 
 @media (min-width: 500px) {
